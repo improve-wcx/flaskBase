@@ -16,7 +16,6 @@ def get_logger():
     logger = logging.getLogger('error_logger')
     if not logger.handlers:
         logger.setLevel(logging.ERROR)
-        # Use identity for os.path.abspath to avoid test monkeypatch interference
         _original_abspath = os.path.abspath
         try:
             os.path.abspath = lambda p: p
